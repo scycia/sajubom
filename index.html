@@ -3,49 +3,205 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>사주봄 — 운세 말고, 타이밍.</title>
+<title>사주봄 - 오늘의 운세·사주·택일·궁합·작명</title>
 <link rel="canonical" href="https://sajubom.net/">
-<meta name="description" content="중요한 일을 언제 하면 좋은지, 봄도사가 매일 짚어드려요. 전통 명리 기반 오늘의 운세·택일·궁합.">
+<meta name="description" content="매일 정하신 시각에 내 사주로 읽은 오늘의 운세가 와요. 좋은 날 고르기(택일)·궁합·아이 이름 짓기(작명)까지 사주봄 한 앱에서.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="사주봄">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://sajubom.net/">
+<meta property="og:title" content="사주봄 - 매일 받아 보는 내 사주 운세">
+<meta property="og:description" content="매일 정하신 시각에 내 사주로 읽은 오늘의 운세가 와요. 택일·궁합·작명까지 한 앱에서.">
+<meta property="og:image" content="https://sajubom.net/og.png">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta property="og:image:alt" content="사주봄 — 매일 받아 보는 내 사주 운세">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F6F2EE" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12100F" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='24' fill='%239E4E52'/%3E%3Ccircle cx='22' cy='24' r='11' fill='%23F3E4CE'/%3E%3Ccircle cx='27.5' cy='20.5' r='9.5' fill='%239E4E52'/%3E%3Ccircle cx='33' cy='32' r='1.8' fill='%23F3E4CE'/%3E%3Ccircle cx='16.5' cy='15.5' r='1.1' fill='%23F3E4CE'/%3E%3C/svg%3E">
 <style>
   :root{--bg:#F6F2EE;--card:#FFFFFF;--ink:#23201D;--sub:#524F4C;--line:#E2DAD3;--tint:#9D2A39;--coin:#9E4E52;
     --serif:"Nanum Myeongjo","Batang",serif;--sans:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif}
   @media (prefers-color-scheme:dark){:root{--bg:#12100F;--card:#1F1C1A;--ink:#F0EBE6;--sub:#BDB6AF;--line:#3A3532;--tint:#EA8C8D}}
-  *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.7}
-  .wrap{max-width:640px;margin:0 auto;padding:72px 24px 80px;text-align:center}
-  .coin{width:88px;height:88px;filter:drop-shadow(0 12px 26px rgba(80,40,40,.35))}
-  h1{font-family:var(--serif);font-size:clamp(34px,8vw,52px);font-weight:600;line-height:1.2;margin:26px 0 12px}
-  h1 em{font-style:normal;color:var(--tint)}
-  .sub{color:var(--sub);font-size:17px;max-width:420px;margin:0 auto 34px}
-  .feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:0 0 40px;text-align:left}
-  .feat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 16px}
-  .feat b{display:block;font-size:14.5px;margin-bottom:3px}
-  .feat span{font-size:12.5px;color:var(--sub)}
-  .soon{display:inline-block;background:var(--coin);color:#FDF4EA;border-radius:999px;padding:11px 26px;font-weight:700;font-size:15px}
-  .note{color:var(--sub);font-size:12.5px;margin-top:12px}
-  footer{margin-top:56px;padding-top:22px;border-top:1px solid var(--line);color:var(--sub);font-size:13px}
-  footer a{color:var(--tint);text-decoration:none;margin:0 8px}
-  footer .biz{margin:12px 0 0;font-size:12.5px;line-height:1.7;color:var(--sub)}
-  footer .biz a{margin:0}
+  /* 아래는 이 쪽 고유의 꾸밈 — 위 두 줄(팔레트)만 생성기(tools/gen-store-site.mjs)가 theme.ts에서 다시 짓는다. */
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.7;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%;height:auto}
+  h1,h2,.top b{font-family:"Noto Serif KR",var(--serif)}   /* 제목은 PDF와 같은 명조(구글 글꼴) — 없으면 폰 명조 */
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+
+  .top{display:flex;align-items:center;gap:10px;padding:22px 0 0}
+  .top svg{width:30px;height:30px;flex:none}
+  .top b{font-size:19px;font-weight:700;letter-spacing:.02em}
+
+  .hero{display:grid;gap:44px;align-items:center;padding:44px 0 72px}
+  .hero h1{font-weight:700;font-size:clamp(36px,7.2vw,58px);line-height:1.25;letter-spacing:-.02em;margin:0 0 18px}
+  .hero h1 em{font-style:normal;color:var(--tint)}
+  .lead{font-size:clamp(16.5px,2.1vw,18.5px);color:var(--sub);margin:0 0 30px;max-width:28em}
+  .get{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px}
+  .play{display:inline-block;line-height:0;border-radius:10px}
+  .play img{height:64px;width:auto;margin:-10px -11px}          /* 구글 배지 그림엔 둘레 여백이 들어 있다 */
+  .ios{font-size:13.5px;color:var(--sub)}
+  .points{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:26px 0 0}
+  .points li{font-size:13.5px;color:var(--sub);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 13px}
+
+  .phone{justify-self:center;width:min(290px,74vw);padding:10px;border-radius:40px;background:#1E1A18;
+    box-shadow:0 34px 60px -26px rgba(70,30,30,.5),0 0 0 1px rgba(0,0,0,.06)}
+  .phone img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:31px;background:#F6F2EE}
+
+  section{padding:64px 0;border-top:1px solid var(--line)}
+  .kicker{font-size:13.5px;font-weight:700;color:var(--tint);letter-spacing:.04em;margin:0 0 8px}
+  h2{font-weight:600;font-size:clamp(24px,4.1vw,33px);line-height:1.38;letter-spacing:-.015em;margin:0 0 14px}
+  .row{display:grid;gap:34px;align-items:center}
+  .row p{font-size:16.5px;color:var(--sub);margin:0;max-width:30em}
+  .row .phone{width:min(250px,62vw)}
+
+  .safe ul{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:12px}
+  .safe li{position:relative;padding:16px 18px 16px 44px;background:var(--card);border:1px solid var(--line);border-radius:16px;font-size:15.5px;color:var(--sub)}
+  .safe li::before{content:"";position:absolute;left:19px;top:25px;width:9px;height:9px;border-radius:50%;background:var(--coin)}
+  .safe li b{color:var(--ink);font-weight:700}
+
+  .more{display:grid;gap:12px;margin-top:24px}
+  .more div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+  .more b{display:block;font-size:16.5px;margin-bottom:6px}
+  .more span{font-size:15px;color:var(--sub)}
+
+  .end{text-align:center}
+  .end svg{width:56px;height:56px;margin:0 auto 18px;display:block}
+  .end .get{justify-content:center}
+  .note{font-size:13px;color:var(--sub);margin:18px 0 0}
+
+  footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--sub);font-size:13.5px;text-align:center}
+  footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 20px}
+  footer nav a{color:var(--tint);text-decoration:none;white-space:nowrap}
+  footer .biz{margin:14px 0 0;font-size:12.5px;line-height:1.75;color:var(--sub)}
+  footer .biz a{margin:0;color:var(--tint);text-decoration:none}
+
+  @media (min-width:860px){
+    .hero{grid-template-columns:1.1fr .9fr;padding:64px 0 96px}
+    .row{grid-template-columns:1fr 1fr;gap:72px}
+    .row.flip .phone{order:-1}
+    .safe ul,.more{grid-template-columns:1fr 1fr}
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <svg class="coin" viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#9E4E52"/><circle cx="22" cy="24" r="11" fill="#F3E4CE"/><circle cx="27.5" cy="20.5" r="9.5" fill="#9E4E52"/><circle cx="33" cy="32" r="1.8" fill="#F3E4CE"/><circle cx="16.5" cy="15.5" r="1.1" fill="#F3E4CE"/></svg>
-  <h1>운세 말고,<br><em>타이밍.</em></h1>
-  <p class="sub">중요한 일을 언제 하면 좋은지, 봄도사가 매일 짚어드려요. 전통 명리(사주) 기반의 차분하고 근거 있는 풀이.</p>
+  <header class="top">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#9E4E52"/><circle cx="22" cy="24" r="11" fill="#F3E4CE"/><circle cx="27.5" cy="20.5" r="9.5" fill="#9E4E52"/><circle cx="33" cy="32" r="1.8" fill="#F3E4CE"/><circle cx="16.5" cy="15.5" r="1.1" fill="#F3E4CE"/></svg>
+    <b>사주봄</b>
+  </header>
 
-  <div class="feats">
-    <div class="feat"><b>오늘의 흐름</b><span>일진·십이운성·오행으로 읽는 오늘</span></div>
-    <div class="feat"><b>택일</b><span>이사·계약·고백, 좋은 날 고르기</span></div>
-    <div class="feat"><b>궁합</b><span>두 사람의 결, 상대 정보는 저장 안 함</span></div>
-    <div class="feat"><b>절기 만세력</b><span>절기와 일진 간지를 한눈에</span></div>
-  </div>
+  <main>
+    <div class="hero">
+      <div>
+        <h1>매일 받아 보는<br><em>내 사주 운세.</em></h1>
+        <p class="lead">중요한 일을 언제 하면 좋은지도 봄도사가 짚어 드려요. 좋은 날 고르기(택일), 궁합, 아이 이름 짓기(작명)까지 사주봄 한 앱에서 볼 수 있어요.</p>
+        <div class="get">
+          <a class="play" href="https://play.google.com/store/apps/details?id=net.sajubom.app"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/ko_badge_web_generic.png" alt="Google Play에서 다운로드하기" width="646" height="250"></a>
+          <span class="ios">아이폰 앱은 준비하고 있어요.</span>
+        </div>
+        <ul class="points">
+          <li>알림 시각은 내가 정해요</li>
+          <li>날마다 다른 문장</li>
+          <li>왜 그런지도 함께</li>
+        </ul>
+      </div>
+      <div class="phone"><img src="app-home.webp" alt="사주봄 홈 화면 — 오늘의 운세" width="540" height="960"></div>
+    </div>
 
-  <span class="soon">Google Play 출시 준비 중</span>
-  <p class="note">운세·택일·궁합 정보는 오락 및 참고 목적으로 제공됩니다.</p>
+    <section>
+      <div class="row">
+        <div>
+          <p class="kicker">매일 오는 오늘의 운세</p>
+          <h2>정해 둔 시각에, 내 사주로 읽은 하루가 와요</h2>
+          <p>알림 받을 시각만 정해 두면 매일 그 시각에 오늘의 흐름이 와요. 점수 하나로 끝내지 않고 왜 그런지 근거를 함께 적고, 하루 중 가장 좋은 때와 오늘 챙길 작은 일도 골라 드려요.</p>
+        </div>
+        <div class="phone"><img src="app-day.webp" alt="오늘의 풀이 화면 — 점수와 그 까닭, 시간대별 흐름" width="540" height="960" loading="lazy"></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="row flip">
+        <div>
+          <p class="kicker">택일</p>
+          <h2>미뤄 둔 일, 언제 하면 좋을까요</h2>
+          <p>이사·계약·고백·개업처럼 앞둔 일을 등록하면 좋은 날을 골라 챙겨 드려요. 달력에서 날마다의 흐름을 한눈에 비교할 수 있어요.</p>
+        </div>
+        <div class="phone"><img src="app-taegil.webp" alt="택일 화면 — 달력에서 좋은 날 찾기" width="540" height="960" loading="lazy"></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="row">
+        <div>
+          <p class="kicker">궁합</p>
+          <h2>두 사람, 어떤 결로 만날까요</h2>
+          <p>두 사람의 결이 어떻게 맞물리는지 차분하게 풀어 드려요. 궁합 화면에 넣은 상대방 정보는 저장하지 않아요.</p>
+        </div>
+        <div class="phone"><img src="app-gunghap.webp" alt="궁합 화면 — 두 사람 카드와 결과" width="540" height="960" loading="lazy"></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="row flip">
+        <div>
+          <p class="kicker">작명</p>
+          <h2>아이 이름, 사주에 맞춰 지어 보세요</h2>
+          <p>한자와 획수를 보며 아이 이름을 지어 보고, 지금 쓰는 이름도 재 볼 수 있어요. 태어난 아기는 사주에 보태면 좋을 기운을 담아 골라 드려요.</p>
+        </div>
+        <div class="phone"><img src="app-naming.webp" alt="작명 화면 — 이름 후보 고르기" width="540" height="960" loading="lazy"></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="row">
+        <div>
+          <p class="kicker">내 사주</p>
+          <h2>타고난 결을 쉬운 말로</h2>
+          <p>만세력으로 세운 네 기둥과 대운, 타고난 오행의 균형을 쉬운 말로 풀어 드려요. 음력·윤달 입력, 서머타임·표준시 보정, 야자시 선택까지 챙겼어요.</p>
+        </div>
+        <div class="phone"><img src="app-saju.webp" alt="내 사주 화면 — 네 기둥 명식" width="540" height="960" loading="lazy"></div>
+      </div>
+    </section>
+
+    <section>
+      <p class="kicker">더 깊이 보고 싶다면</p>
+      <h2>필요할 때 한 걸음 더</h2>
+      <div class="more">
+        <div><b>사주봄 Pro</b><span>매달 1일 '이달의 리포트', 모든 달의 택일 달력과 날마다 고른 까닭, 가족·연인 프로필과 궁합, 주간·월간 운세를 함께 볼 수 있어요(월·연 구독).</span></div>
+        <div><b>PDF 분석서</b><span>기본·심층 사주분석, 신년 운세, 인연 궁합서, 결정 택일서, 우리 가족 리포트, 재회 분석서를 한 권씩 주문하면 12시간 안에 이메일로 보내 드려요.</span></div>
+      </div>
+    </section>
+
+    <section class="safe">
+      <p class="kicker">안심하고 쓰시도록</p>
+      <h2>내 정보는 필요한 만큼만</h2>
+      <ul>
+        <li><b>사주 정보는 기기 안에 저장돼요.</b> 알림을 켜시면 제때 보내 드리려고 생년월일시와 알림 시각을 알림 서버에 두고, 알림을 끄면 바로 지워요.</li>
+        <li><b>광고 식별자·행동 추적을 수집하지 않아요.</b></li>
+        <li><b>카카오로 로그인하시면</b> 폰을 바꿔도 되살릴 수 있게 기록 한 벌을 백업해요. 회원 탈퇴를 하면 바로 지워요.</li>
+        <li><b>운세·택일·궁합 정보는 오락 및 참고 목적이에요.</b> 중요한 의사결정의 근거가 아니에요.</li>
+      </ul>
+    </section>
+
+    <section class="end">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#9E4E52"/><circle cx="22" cy="24" r="11" fill="#F3E4CE"/><circle cx="27.5" cy="20.5" r="9.5" fill="#9E4E52"/><circle cx="33" cy="32" r="1.8" fill="#F3E4CE"/><circle cx="16.5" cy="15.5" r="1.1" fill="#F3E4CE"/></svg>
+      <h2>오늘의 운세부터 받아 보세요</h2>
+      <div class="get">
+        <a class="play" href="https://play.google.com/store/apps/details?id=net.sajubom.app"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/ko_badge_web_generic.png" alt="Google Play에서 다운로드하기" width="646" height="250" loading="lazy"></a>
+      </div>
+      <p class="note">Google Play 및 Google Play 로고는 Google LLC의 상표입니다.</p>
+    </section>
+  </main>
 
   <footer>
-    <a href="./privacy.html">개인정보 처리방침</a> · <a href="./terms.html">이용약관</a> · <a href="./delete-account.html">계정·데이터 삭제</a> · <a href="mailto:sajubombom@gmail.com">문의</a>
+    <nav><a href="./privacy.html">개인정보 처리방침</a><a href="./terms.html">이용약관</a><a href="./delete-account.html">계정·데이터 삭제</a><a href="mailto:sajubombom@gmail.com">문의</a></nav>
     <!--biz--><p class="biz">상호 엔원그라운드 · 대표자 이하나 · 사업자등록번호 474-78-00404 · 통신판매업 신고번호 제2026-경기송탄-0954호<br>주소 경기도 평택시 고덕중앙로 322, 4층 412-357호(고덕동, 에이스 S-TOWER 지식산업센터)<br>고객센터 010-2754-0127 · <a href="mailto:sajubombom@gmail.com">sajubombom@gmail.com</a></p><!--/biz-->
   </footer>
 </div>
